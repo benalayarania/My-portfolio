@@ -4,21 +4,18 @@ A personal portfolio website presenting my profile, skills, experience, projects
 
 ## Sections
 
-Hero · About · Skills · Experience · Projects · Certifications · Contact
+Hero · About · Projects · Skills · Experience & certificates · Contact
 
 ## Features
 
-- Responsive layout with media queries
-- Scroll-triggered reveal animations (`IntersectionObserver`)
-- Respects `prefers-reduced-motion`
-- Interactive background built with Three.js
-- Contact via `mailto:` link (no backend)
+- Responsive layout with a mobile menu (keyboard accessible, closes on Escape)
+- Scroll reveal animations that are skipped with `prefers-reduced-motion` and when JavaScript is off
+- Every project card links to public code or a live demo; work whose code is private is listed separately and labelled
+- Skip link, visible focus styles, semantic landmarks, descriptive alt text
 
 ## Technologies
 
-- HTML5, CSS3, vanilla JavaScript
-- [Three.js](https://threejs.org/)
-- Google Fonts (Space Grotesk, Inter, JetBrains Mono)
+HTML5, CSS3, vanilla JavaScript. No build step, no external requests.
 
 ## Getting started
 
@@ -33,15 +30,12 @@ Open `index.html` in a browser, or run `python -m http.server 8080` and visit `h
 
 ```
 .
-├── index.html   # Page markup, styles and scripts
-├── rania.png    # Profile photo
+├── index.html
+├── css/style.css
+├── js/main.js
+├── rania.png
 └── README.md
 ```
-
-## Notes
-
-- The Projects section links to the GitHub profile rather than to individual repositories; linking each card to its repository (or a live demo) is a planned improvement.
-- Single-file architecture; splitting into separate HTML, CSS and JS files is planned.
 
 ## Author
 
