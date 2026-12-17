@@ -212,3 +212,35 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.1; margin: 0; }
   .scroll-ind span { animation: none; opacity: 1; }
   .cursor-glow { display: none; }
 }
+
+/* ---------- Motion layer (GSAP + ScrollTrigger + Lenis) ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Light rays behind the hero (same cyan / electric palette) */
+.hero-rays { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 90% 80% at 50% 0%, #000 20%, transparent 75%); }
+.hero-rays .ray { position: absolute; left: 50%; top: -60%; width: 220%; height: 220%; margin-left: -110%; transform-origin: 50% 27%; will-change: transform, opacity; }
+.hero-rays .r1 { background: repeating-conic-gradient(from 160deg at 50% 27%, rgba(0, 212, 255, .16) 0deg, transparent 4deg, transparent 11deg, rgba(0, 212, 255, .10) 15deg, transparent 19deg, transparent 29deg); }
+.hero-rays .r2 { background: repeating-conic-gradient(from 150deg at 50% 27%, rgba(37, 99, 235, .20) 0deg, transparent 6deg, transparent 17deg, rgba(37, 99, 235, .12) 23deg, transparent 28deg, transparent 41deg); opacity: .8; }
+
+/* Blur-in headline words (React Bits "Blur Text" style) */
+.bt-word { display: inline-block; will-change: transform, filter, opacity; }
+.hero-name .grad .bt-word { background: linear-gradient(100deg, var(--ice), var(--cyan) 45%, var(--electric)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gsap-on .hero-name .hero-line { animation: none; opacity: 1; transform: none; }
+
+/* GSAP drives section reveals, so the CSS reveal transition steps aside */
+.gsap-on .reveal { opacity: 1; transform: none; clip-path: none; transition: none; }
+.gsap-on .p-card.reveal { transition: transform .25s, border-color .25s, box-shadow .3s; transition-delay: 0s !important; }
+
+/* Star Border (React Bits style) on the primary button */
+.star-border { position: relative; overflow: hidden; isolation: isolate; }
+.star-border::before, .star-border::after { content: ""; position: absolute; width: 300%; height: 50%; border-radius: 50%; opacity: .7; z-index: -1; pointer-events: none; }
+.star-border::before { bottom: -12px; right: -250%; background: radial-gradient(circle, #fff, transparent 10%); animation: star-bottom 6s linear infinite alternate; }
+.star-border::after { top: -12px; left: -250%; background: radial-gradient(circle, #fff, transparent 10%); animation: star-top 6s linear infinite alternate; }
+@keyframes star-bottom { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(-100%, 0); opacity: 0; } }
+@keyframes star-top { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(100%, 0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rays .ray { opacity: .5; }
+  .star-border::before, .star-border::after { animation: none; }
+}
