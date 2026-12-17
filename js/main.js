@@ -28,6 +28,15 @@
       code: "https://github.com/benalayarania/cambridge-middle-east", live: "https://benalayarania.github.io/cambridge-middle-east/"
     },
     {
+      id: "liv", shot: "img/liv.png", shotAlt: "LIV Coffee Shop homepage with a green hero and a drink selector", title: "LIV Coffee Shop", year: "2026",
+      summary: "Trilingual (FR / EN / AR) website for a speciality café in Paris.",
+      tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
+      role: "Developed the website for LIV Coffee Shop, Paris.",
+      features: ["Home, menu, story, gallery and visit pages in French, English and Arabic (right-to-left)", "Animated hero with a drink selector (GSAP, Lenis, React Three Fiber)", "Menu, texts and café details kept in editable data files", "Optional Google ratings and contact form that say plainly when they are not connected"],
+      note: "The GitHub Pages copy is a static build without the contact form or live Google data.",
+      code: "https://github.com/benalayarania/liv-coffee-shop", live: "https://benalayarania.github.io/liv-coffee-shop/en/"
+    },
+    {
       id: "fatigue", title: "Driver Fatigue Detection", year: "2025",
       summary: "Real-time drowsiness detection from a webcam.",
       tech: ["Python", "OpenCV", "MediaPipe", "NumPy", "SciPy"],
