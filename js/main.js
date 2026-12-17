@@ -101,7 +101,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && links.classList.contains("open")) { closeMenu(); toggle.focus(); } });
 
   var navAnchors = $$("a", links);
-  var sectionIds = ["home", "about", "skills", "projects", "experience", "contact"];
+  var sectionIds = ["home", "about", "skills", "projects", "experience", "reviews", "contact"];
   var sections = sectionIds.map(function (id) { return document.getElementById(id); });
   function setActive(id) {
     navAnchors.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); });
