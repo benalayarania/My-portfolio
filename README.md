@@ -1,41 +1,49 @@
-# Rania Ben Alaya — Developer Portfolio
+# Rania Ben Alaya — Interactive 3D Portfolio
 
-A personal portfolio website presenting my profile, skills, experience, projects and certifications.
+Personal portfolio with a blue, futuristic look: a Three.js hero scene, scroll-driven animations, an interactive skills explorer, project case studies, an animated experience timeline and a validated contact form.
 
-## Sections
+**Live:** https://benalayarania.github.io/My-portfolio/
 
-Hero · About · Projects · Skills · Experience & certificates · Contact
+## Highlights
 
-## Features
+- **3D hero** (Three.js r128): glowing core, wireframe shells, orbiting blocks and particles that react to the pointer. It pauses when off-screen or when the tab is hidden, caps pixel ratio, uses fewer particles on small screens, and falls back gracefully when WebGL is unavailable.
+- **Motion**: staged hero entrance, scroll reveals, scroll progress bar, magnetic buttons and cursor glow (fine pointers only), animated timeline line. Everything respects `prefers-reduced-motion`.
+- **Case studies**: each project opens an accessible modal (native `<dialog>`) with technologies, contribution, features, notes, live demo and GitHub links. Only projects with public code are shown; private work is listed separately and labelled.
+- **Skills explorer**: keyboard-accessible tabs (arrow keys, Home/End).
+- **Contact form**: client-side validation with inline errors; submitting opens the visitor's email app with the message prefilled (there is no backend, nothing is stored).
+- **Responsive and accessible**: dedicated mobile navigation, skip link, visible focus, semantic landmarks, alt text, WCAG-minded contrast on the navy palette.
 
-- Responsive layout with a mobile menu (keyboard accessible, closes on Escape)
-- Scroll reveal animations that are skipped with `prefers-reduced-motion` and when JavaScript is off
-- Every project card links to public code or a live demo; work whose code is private is listed separately and labelled
-- Skip link, visible focus styles, semantic landmarks, descriptive alt text
+## Stack
 
-## Technologies
+HTML5, CSS3, vanilla JavaScript, Three.js (CDN), Google Fonts (Space Grotesk, Inter). No build step.
 
-HTML5, CSS3, vanilla JavaScript. No build step, no external requests.
-
-## Getting started
-
-```bash
-git clone https://github.com/benalayarania/My-portfolio.git
-cd My-portfolio
-```
-
-Open `index.html` in a browser, or run `python -m http.server 8080` and visit `http://localhost:8080`.
-
-## Project structure
+## Structure
 
 ```
 .
 ├── index.html
 ├── css/style.css
-├── js/main.js
-├── rania.png
+├── js/
+│   ├── scene.js   # Three.js hero scene
+│   └── main.js    # navigation, data, skills, case studies, form, animations
+├── rania.jpg
 └── README.md
 ```
+
+## Run locally
+
+```bash
+git clone https://github.com/benalayarania/My-portfolio.git
+cd My-portfolio
+python -m http.server 8080
+```
+
+Open http://localhost:8080 (an internet connection is needed for Three.js and fonts).
+
+## Notes
+
+- Content comes from my CV; project details come from the public repositories.
+- There are no project screenshots yet; live demos are linked instead.
 
 ## Author
 
