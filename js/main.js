@@ -23,8 +23,8 @@
       summary: "Bilingual (English / Arabic RTL) site for an education consultancy in Doha.",
       tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
       role: "Front-end implementation of the website from a Figma design.",
-      features: ["33 routes in English and in Arabic (right-to-left, mirrored layout)", "Per-page titles and descriptions, language switcher that keeps the current page", "Validated consultation form with accessible error messages", "Hand-written motion (carousel, reveal effects) that respects reduced-motion settings", "Assistant that answers from the site's own content in English, French and Arabic (Node.js server)", "Automated build and deployment to GitHub Pages"],
-      note: "Portfolio copy of a client site, marked noindex. Some page text is draft content and the contact form has no endpoint, so it does not send messages on this demo. The assistant needs its server, so it is hidden here.",
+      features: ["33 routes in English and in Arabic (right-to-left, mirrored layout)", "Per-page titles and descriptions, language switcher that keeps the current page", "Validated consultation form with accessible error messages", "Hand-written motion (carousel, reveal effects) that respects reduced-motion settings", "Chat assistant that answers from the site's own content in English, French and Arabic, in the browser or through a Node.js server", "Automated build and deployment to GitHub Pages"],
+      note: "Portfolio copy of a client site, marked noindex. Some page text is draft content and the contact form has no endpoint, so it does not send messages on this demo.",
       code: "https://github.com/benalayarania/cambridge-middle-east", live: "https://benalayarania.github.io/cambridge-middle-east/"
     },
     {
