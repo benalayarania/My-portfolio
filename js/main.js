@@ -1,36 +1,246 @@
 (function () {
   "use strict";
-  var toggle = document.getElementById("navToggle");
-  var links = document.getElementById("navLinks");
 
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  function esc(v) { return String(v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* ---------------- Data (taken from CV and public repositories) ---------------- */
+  var SKILLS = [
+    ["Frontend", ["HTML5", "CSS3", "JavaScript ES6+", "TypeScript", "React.js", "Next.js", "Three.js"]],
+    ["Backend", ["Node.js", "Express.js", "PHP", "REST APIs"]],
+    ["Programming", ["Python", "Java", "C#", "C++"]],
+    ["Databases", ["MySQL", "SQL"]],
+    ["IoT & Embedded", ["Arduino", "Raspberry Pi", "C++", "Connected systems"]],
+    ["AI & Computer Vision", ["OpenCV", "MediaPipe", "Machine learning", "OpenAI API", "Anthropic API", "n8n workflows"]],
+    ["Cloud & Tools", ["AWS Cloud Foundations", "Git", "GitHub", "Agile methods", "Cybersecurity fundamentals"]]
+  ];
+
+  var PROJECTS = [
+    {
+      id: "fatigue", title: "Driver Fatigue Detection", year: "2025",
+      summary: "Real-time drowsiness detection from a webcam.",
+      tech: ["Python", "OpenCV", "MediaPipe", "NumPy", "SciPy"],
+      role: "Author of the detection script: landmark geometry, fatigue classification and alerting.",
+      features: ["Eye Aspect Ratio (EAR) to track eye closure", "Mouth Aspect Ratio (MAR) to detect yawning", "Head-tilt measurement", "Four fatigue levels (normal, low, medium, critical) with graded alerts", "Live dashboard with FPS and fatigue indicators"],
+      note: "Educational project, not a certified safety system. Thresholds are fixed constants that have not been evaluated on a labelled dataset.",
+      code: "https://github.com/benalayarania/Driver-Fatigue-Detection-System"
+    },
+    {
+      id: "medicare", title: "Medi-Care (demo)", year: "2026",
+      summary: "Medical practice manager, front-end demo.",
+      tech: ["JavaScript", "HTML", "CSS", "Node test runner"],
+      role: "Published demo that illustrates the clinic-management idea behind my graduation project (ISMAIK, graded “Excellent”). It is a separate, simplified front-end; the graduation project's code is not public.",
+      features: ["Patients, appointments, medical records and billing", "Doctor, secretary and patient roles with permission checks", "Appointment conflict detection", "11 unit tests for the business logic"],
+      note: "No server or real authentication; demo data is fictitious and stored in the browser.",
+      code: "https://github.com/benalayarania/Medi-care", live: "https://benalayarania.github.io/Medi-care/"
+    },
+    {
+      id: "coffee", title: "Coffee Website", year: "2026",
+      summary: "Responsive, accessible café website.",
+      tech: ["HTML", "CSS", "JavaScript"],
+      role: "Designed and built as a front-end project.",
+      features: ["Tabbed menu with six categories", "Accessible testimonial carousel and lightbox gallery", "Validated contact form with an error summary", "Reduced-motion support and keyboard navigation"],
+      code: "https://github.com/benalayarania/coffee-website", live: "https://benalayarania.github.io/coffee-website/"
+    },
+    {
+      id: "money", title: "Money-Track", year: "2026",
+      summary: "Income and expense tracker.",
+      tech: ["JavaScript", "localStorage"],
+      role: "Designed and built as a front-end project.",
+      features: ["Income and expense transactions by category", "Totals and a category donut chart", "Light and dark themes", "Data saved in the browser (no account, no server)"],
+      code: "https://github.com/benalayarania/Money-Track", live: "https://benalayarania.github.io/Money-Track/"
+    },
+    {
+      id: "taskfolio", title: "TASKFOLIO", year: "2026",
+      summary: "Study and work planner.",
+      tech: ["JavaScript", "Three.js"],
+      role: "Designed and built as a front-end project.",
+      features: ["Add, edit, complete and delete tasks", "Priorities, due dates, filtering and sorting", "Several visual themes", "Interactive 3D hero background"],
+      note: "Tasks are kept in memory and reset on reload.",
+      code: "https://github.com/benalayarania/To-do-list", live: "https://benalayarania.github.io/To-do-list/"
+    },
+    {
+      id: "threadmark", title: "THREADMARK", year: "2026",
+      summary: "Clothing store front-end demo.",
+      tech: ["JavaScript", "Three.js"],
+      role: "Designed and built as a front-end project.",
+      features: ["Product catalog with category filters", "Shopping bag with quantities and totals", "Interactive 3D hero scene"],
+      note: "Front-end demo only: no checkout or backend.",
+      code: "https://github.com/benalayarania/shop", live: "https://benalayarania.github.io/shop/"
+    }
+  ];
+
+  /* ---------------- Navigation ---------------- */
+  var toggle = $("#navToggle"), links = $("#navLinks");
+  function closeMenu() { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
   toggle.addEventListener("click", function () {
     var open = links.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   });
-  links.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") {
-      links.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-    }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && links.classList.contains("open")) {
-      links.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.focus();
-    }
-  });
+  links.addEventListener("click", function (e) { if (e.target.tagName === "A") closeMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && links.classList.contains("open")) { closeMenu(); toggle.focus(); } });
 
-  // Scroll reveal: content stays visible without JS or when motion is reduced.
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var items = document.querySelectorAll(".reveal");
-  if (!reduce && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12 });
-    items.forEach(function (el) { io.observe(el); });
+  var navAnchors = $$("a", links);
+  var sectionIds = ["home", "about", "skills", "projects", "experience", "contact"];
+  var sections = sectionIds.map(function (id) { return document.getElementById(id); });
+  function setActive(id) {
+    navAnchors.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); });
   }
+
+  /* ---------------- Scroll: progress, active link, timeline ---------------- */
+  var progress = $("#progress"), timeline = $("#timeline");
+  var ticking = false;
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = "scaleX(" + (h > 0 ? window.scrollY / h : 0) + ")";
+    var mid = window.innerHeight * 0.4, cur = "home";
+    sections.forEach(function (s) { if (s && s.getBoundingClientRect().top <= mid) cur = s.id; });
+    setActive(cur);
+    if (timeline) {
+      var r = timeline.getBoundingClientRect();
+      var pct = Math.max(0, Math.min(1, (window.innerHeight * 0.6 - r.top) / r.height));
+      timeline.style.setProperty("--tl", (pct * 100).toFixed(1) + "%");
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------------- Reveal on scroll ---------------- */
+  var reveals = $$(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+  }
+
+  /* ---------------- Hero rotating words ---------------- */
+  var rot = $("#rotator");
+  if (rot && !reduce) {
+    var words = ["Code.", "Create.", "Innovate.", "Transform."], wi = 0;
+    setInterval(function () {
+      wi = (wi + 1) % words.length;
+      rot.style.opacity = 0;
+      setTimeout(function () { rot.textContent = words[wi]; rot.style.opacity = 1; }, 250);
+    }, 1800);
+    rot.style.transition = "opacity .25s";
+  } else if (rot) { rot.textContent = "Code. Create. Innovate. Transform."; }
+
+  /* ---------------- Cursor glow + magnetic buttons (fine pointers only) ---------------- */
+  var fine = window.matchMedia("(pointer: fine)").matches;
+  var glow = $("#cursorGlow");
+  if (fine && !reduce) {
+    window.addEventListener("pointermove", function (e) {
+      glow.classList.add("on");
+      glow.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)";
+    }, { passive: true });
+    $$(".magnetic").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.18) + "px," + ((e.clientY - r.top - r.height / 2) * 0.28) + "px)";
+      });
+      b.addEventListener("pointerleave", function () { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------------- Skills (tabs) ---------------- */
+  var tabs = $("#skillTabs"), panel = $("#skillPanel");
+  SKILLS.forEach(function (cat, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.id = "tab-" + i; b.setAttribute("role", "tab");
+    b.setAttribute("aria-controls", "skillPanel"); b.textContent = cat[0];
+    tabs.appendChild(b);
+  });
+  function selectSkill(i, focus) {
+    $$("button", tabs).forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; if (j === i && focus) b.focus(); });
+    panel.setAttribute("aria-labelledby", "tab-" + i);
+    panel.innerHTML = SKILLS[i][1].map(function (s, k) { return '<span class="skill" style="animation-delay:' + (k * 60) + "ms," + (k * 300) + 'ms">' + esc(s) + "</span>"; }).join("");
+  }
+  tabs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) selectSkill($$("button", tabs).indexOf(b)); });
+  tabs.addEventListener("keydown", function (e) {
+    var n = SKILLS.length, cur = $$("button", tabs).findIndex(function (b) { return b.getAttribute("aria-selected") === "true"; });
+    var k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (k) { e.preventDefault(); selectSkill((cur + k + n) % n, true); }
+    else if (e.key === "Home") { e.preventDefault(); selectSkill(0, true); }
+    else if (e.key === "End") { e.preventDefault(); selectSkill(n - 1, true); }
+  });
+  selectSkill(0);
+
+  /* ---------------- Projects + case study dialog ---------------- */
+  var grid = $("#projectGrid"), dlg = $("#caseDialog"), body = $("#caseBody"), lastFocus = null;
+  grid.innerHTML = PROJECTS.map(function (p, i) {
+    return '<button type="button" class="p-card reveal" data-id="' + p.id + '" aria-haspopup="dialog">' +
+      '<span class="p-num" aria-hidden="true">0' + (i + 1) + "</span>" +
+      '<span class="p-body"><h3>' + esc(p.title) + "</h3><p>" + esc(p.summary) + "</p></span>" +
+      '<ul class="p-tags">' + p.tech.slice(0, 4).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+      '<span class="p-more">View case study →</span></button>';
+  }).join("");
+  if (reduce || !("IntersectionObserver" in window)) $$(".p-card").forEach(function (c) { c.classList.add("in"); });
+  else $$(".p-card").forEach(function (c) { io.observe(c); });
+
+  grid.addEventListener("pointermove", function (e) {
+    var c = e.target.closest(".p-card"); if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
+  });
+  function openCase(id, trigger) {
+    var p = PROJECTS.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    lastFocus = trigger;
+    body.innerHTML = '<p class="eyebrow">' + esc(p.year) + " · Case study</p>" +
+      '<h2 id="caseTitle">' + esc(p.title) + "</h2><p>" + esc(p.summary) + "</p>" +
+      "<h3>Technologies</h3><ul class=\"p-tags\">" + p.tech.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+      "<h3>My contribution</h3><p>" + esc(p.role) + "</p>" +
+      "<h3>Main features</h3><ul>" + p.features.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" +
+      (p.note ? "<h3>Notes</h3><p>" + esc(p.note) + "</p>" : "") +
+      '<div class="case-links">' +
+      (p.live ? '<a class="btn btn-primary" href="' + esc(p.live) + '" target="_blank" rel="noopener">Live demo</a>' : "") +
+      '<a class="btn btn-ghost" href="' + esc(p.code) + '" target="_blank" rel="noopener">GitHub repository</a></div>';
+    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    document.documentElement.style.overflow = "hidden";
+    $("#caseClose").focus();
+  }
+  function closeCase() {
+    if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+  }
+  dlg.addEventListener("close", function () { document.documentElement.style.overflow = ""; if (lastFocus) lastFocus.focus(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeCase(); });
+  $("#caseClose").addEventListener("click", closeCase);
+  grid.addEventListener("click", function (e) { var c = e.target.closest(".p-card"); if (c) openCase(c.dataset.id, c); });
+
+  /* ---------------- Contact form (validated; sends via the user's email app) ---------------- */
+  var form = $("#contactForm"), note = $("#formNote");
+  function setErr(id, msg) {
+    var input = $("#" + id), err = $("#err-" + id);
+    err.textContent = msg || "";
+    if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+    return !msg;
+  }
+  function validate() {
+    var name = $("#cname").value.trim(), email = $("#cemail").value.trim(), msg = $("#cmsg").value.trim();
+    var ok = [
+      setErr("cname", name ? "" : "Please enter your name."),
+      setErr("cemail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Please enter a valid email address."),
+      setErr("cmsg", msg.length >= 10 ? "" : "Please write at least 10 characters.")
+    ];
+    var firstBad = ["cname", "cemail", "cmsg"].filter(function (_, i) { return !ok[i]; })[0];
+    return { valid: !firstBad, firstBad: firstBad, name: name, email: email, msg: msg };
+  }
+  ["cname", "cemail", "cmsg"].forEach(function (id) { $("#" + id).addEventListener("blur", function () { if ($("#" + id).value) validate(); }); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    note.classList.remove("ok");
+    var r = validate();
+    if (!r.valid) { note.textContent = "Please fix the highlighted fields."; $("#" + r.firstBad).focus(); return; }
+    var subject = "Portfolio contact from " + r.name;
+    var bodyTxt = r.msg + "\n\n— " + r.name + " (" + r.email + ")";
+    window.location.href = "mailto:raniabenalaaya@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyTxt);
+    note.textContent = "Thanks, " + r.name + "! Your email app should open with the message ready to send. If it doesn't, write to raniabenalaaya@gmail.com.";
+    note.classList.add("ok");
+  });
 })();
