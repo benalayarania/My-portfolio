@@ -24,13 +24,6 @@
   var group = new THREE.Group();
   scene.add(group);
 
-  // Glowing core sphere
-  var core = new THREE.Mesh(
-    new THREE.SphereGeometry(1.05, 48, 48),
-    new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x0a2a8a, emissiveIntensity: 0.9, metalness: 0.6, roughness: 0.25, transparent: true, opacity: 0.85 })
-  );
-  group.add(core);
-
   // Wireframe shells
   var shell = new THREE.Mesh(
     new THREE.IcosahedronGeometry(1.9, 1),
@@ -113,8 +106,6 @@
     shell.rotation.x = t * 0.2; shell.rotation.y = -t * 0.15;
     shell2.rotation.y = t * 0.08; shell2.rotation.z = t * 0.05;
     ring.rotation.z = t * 0.3;
-    var s = 1 + Math.sin(t * 1.6) * 0.03;
-    core.scale.setScalar(s);
     blocks.forEach(function (b) {
       var d = b.userData, a = d.a + t * d.s;
       b.position.set(Math.cos(a) * d.r, d.y + Math.sin(t + d.a) * 0.25, Math.sin(a) * d.r);
