@@ -15,7 +15,7 @@ Personal portfolio with a blue, futuristic look: a Three.js hero scene, scroll-d
 
 ## Stack
 
-HTML5, CSS3, vanilla JavaScript, Three.js (CDN), Google Fonts (Space Grotesk, Inter). No build step.
+HTML5, CSS3, vanilla JavaScript, Three.js (CDN), Google Fonts (Sora, Manrope). No build step.
 
 ## Structure
 
