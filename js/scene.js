@@ -96,7 +96,7 @@
     camera.updateProjectionMatrix();
     // Wide screens: object sits on the right; narrow: centered and smaller behind the text.
     if (w > 900) { group.position.set(3.1, 0.1, 0); group.scale.setScalar(1); }
-    else { group.position.set(0, 1.2, -1.5); group.scale.setScalar(0.7); }
+    else { group.position.set(0, -2.7, -2); group.scale.setScalar(0.62); }
   }
   window.addEventListener("resize", resize);
   resize();
