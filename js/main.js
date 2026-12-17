@@ -19,16 +19,16 @@
 
   var PROJECTS = [
     {
-      id: "cambridge", shot: "img/cambridge.png", shotAlt: "Cambridge Middle East homepage hero with navigation and service cards", title: "Cambridge Middle East website", year: "2026",
+      id: "cambridge", shot: "img/cambridge.webp", shotAlt: "Cambridge Middle East homepage hero with navigation and service cards", title: "Cambridge Middle East website", year: "2026",
       summary: "Bilingual (English / Arabic RTL) site for an education consultancy in Doha.",
       tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
       role: "Front-end implementation of the website from a Figma design.",
-      features: ["33 routes in English and in Arabic (right-to-left, mirrored layout)", "Per-page titles and descriptions, language switcher that keeps the current page", "Validated consultation form with accessible error messages", "Hand-written motion (carousel, reveal effects) that respects reduced-motion settings", "Automated build and deployment to GitHub Pages"],
-      note: "Portfolio copy of a client site, marked noindex. Some page text is draft content and the contact form has no endpoint, so it does not send messages on this demo.",
+      features: ["33 routes in English and in Arabic (right-to-left, mirrored layout)", "Per-page titles and descriptions, language switcher that keeps the current page", "Validated consultation form with accessible error messages", "Hand-written motion (carousel, reveal effects) that respects reduced-motion settings", "Assistant that answers from the site's own content in English, French and Arabic (Node.js server)", "Automated build and deployment to GitHub Pages"],
+      note: "Portfolio copy of a client site, marked noindex. Some page text is draft content and the contact form has no endpoint, so it does not send messages on this demo. The assistant needs its server, so it is hidden here.",
       code: "https://github.com/benalayarania/cambridge-middle-east", live: "https://benalayarania.github.io/cambridge-middle-east/"
     },
     {
-      id: "liv", shot: "img/liv.png", shotAlt: "LIV Coffee Shop homepage with a green hero and a drink selector", title: "LIV Coffee Shop", year: "2026",
+      id: "liv", shot: "img/liv.webp", shotAlt: "LIV Coffee Shop homepage with a green hero and a drink selector", title: "LIV Coffee Shop", year: "2026",
       summary: "Trilingual (FR / EN / AR) website for a speciality café in Paris.",
       tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP"],
       role: "Developed the website for LIV Coffee Shop, Paris.",
@@ -37,20 +37,20 @@
       code: "https://github.com/benalayarania/liv-coffee-shop", live: "https://benalayarania.github.io/liv-coffee-shop/en/"
     },
     {
-      id: "fatigue", title: "Driver Fatigue Detection", year: "2025",
-      summary: "Real-time drowsiness detection from a webcam.",
-      tech: ["Python", "OpenCV", "MediaPipe", "NumPy", "SciPy"],
-      role: "Author of the detection script: landmark geometry, fatigue classification and alerting.",
-      features: ["Eye Aspect Ratio (EAR) to track eye closure", "Mouth Aspect Ratio (MAR) to detect yawning", "Head-tilt measurement", "Four fatigue levels (normal, low, medium, critical) with graded alerts", "Live dashboard with FPS and fatigue indicators"],
-      note: "Educational project, not a certified safety system. Thresholds are fixed constants that have not been evaluated on a labelled dataset.",
+      id: "fatigue", shot: "img/fatigue.webp", shotAlt: "Driver Fatigue Monitor showing a critical alert in its simulation mode", title: "Driver Fatigue Detection", year: "2025–2026",
+      summary: "Desktop app that detects signs of drowsiness from a webcam.",
+      tech: ["Python", "MediaPipe", "OpenCV", "Qt (PySide6)", "pytest"],
+      role: "Designed and built as a computer-vision project.",
+      features: ["Eye closure, blink rate and PERCLOS from the Eye Aspect Ratio (EAR)", "Yawn detection (MAR) and head position in degrees", "Four alert levels with reasons, advice and sound", "Personal calibration and adjustable thresholds", "Webcam, video file or built-in simulation", "64 automated tests"],
+      note: "Educational project, not a certified safety system. Accuracy has not been measured on a labelled dataset.",
       code: "https://github.com/benalayarania/Driver-Fatigue-Detection-System"
     },
     {
-      id: "medicare", shot: "img/medicare.png", shotAlt: "Medi-Care dashboard with stat tiles, appointment donut and today list", title: "Medi-Care (demo)", year: "2026",
-      summary: "Medical practice manager, front-end demo.",
-      tech: ["JavaScript", "HTML", "CSS", "Node test runner"],
+      id: "medicare", shot: "img/medicare.webp", shotAlt: "Medi-Care dashboard with today's appointments and a revenue chart", title: "Medi-Care (demo)", year: "2026",
+      summary: "Clinic manager, front-end demo in French.",
+      tech: ["React", "TypeScript", "Vite", "Vitest"],
       role: "Published demo that illustrates the clinic-management idea behind my graduation project (ISMAIK, graded “Excellent”). It is a separate, simplified front-end; the graduation project's code is not public.",
-      features: ["Patients, appointments, medical records and billing", "Doctor, secretary and patient roles with permission checks", "Appointment conflict detection", "11 unit tests for the business logic"],
+      features: ["Week calendar that refuses overlapping appointments", "Patient files, medical records and multi-line invoices that can be printed", "Doctor, secretary and patient roles with permission checks", "Search, sorting, filters, pagination and undo", "40 automated tests"],
       note: "No server or real authentication; demo data is fictitious and stored in the browser.",
       code: "https://github.com/benalayarania/Medi-care", live: "https://benalayarania.github.io/Medi-care/"
     },
@@ -63,29 +63,30 @@
       code: "https://github.com/benalayarania/coffee-website", live: "https://benalayarania.github.io/coffee-website/"
     },
     {
-      id: "money", shot: "img/money.png", shotAlt: "Money-Track three-screen app: home, category selection and analytics", title: "Money-Track", year: "2026",
-      summary: "Income and expense tracker.",
-      tech: ["JavaScript", "localStorage", "Node test runner"],
+      id: "money", shot: "img/money.webp", shotAlt: "Money-Track overview with balance, six-month chart and budgets", title: "Money-Track", year: "2026",
+      summary: "Personal finance tracker that works entirely in the browser.",
+      tech: ["React", "TypeScript", "Vite", "Vitest"],
       role: "Designed and built as a front-end project.",
-      features: ["Income and expense transactions with category tiles", "Six-month income vs expense chart and spending by category", "Light and dark themes", "Data saved in the browser (no account, no server)", "Unit tests for the calculations"],
+      features: ["Monthly budgets with warnings", "Statistics by month and year", "Custom categories, search and filters", "Backup and spreadsheet export, import with checks", "Light and dark themes", "59 automated tests"],
+      note: "No account, server or bank connection. Data stays in the browser.",
       code: "https://github.com/benalayarania/Money-Track", live: "https://benalayarania.github.io/Money-Track/"
     },
     {
-      id: "taskfolio", shot: "img/taskfolio.png", shotAlt: "TASKFOLIO glass to-do card over a mountain scene", title: "TASKFOLIO", year: "2026",
+      id: "taskfolio", shot: "img/taskfolio.webp", shotAlt: "Taskfolio day view with progress, tasks and the week ahead", title: "TASKFOLIO", year: "2026",
       summary: "Study and work planner.",
-      tech: ["JavaScript", "HTML5 drag and drop", "localStorage", "Node test runner"],
+      tech: ["React", "TypeScript", "dnd-kit", "Vite", "Vitest"],
       role: "Designed and built as a front-end project.",
-      features: ["Add, edit, complete and delete tasks", "Priorities, due dates, filtering, search and sorting", "Drag the handle to reorder", "Light and dark scenery", "Tasks saved in the browser"],
-      note: "Drag reordering does not work on touch screens yet.",
+      features: ["One-line quick add with date, priority, tag and list", "Day view, board and calendar", "Drag and drop by mouse, touch or keyboard", "Progress statistics", "Light and dark themes", "36 automated tests"],
+      note: "Tasks are saved in the browser; there is no synchronisation between devices.",
       code: "https://github.com/benalayarania/To-do-list", live: "https://benalayarania.github.io/To-do-list/"
     },
     {
-      id: "threadmark", shot: "img/threadmark.png", shotAlt: "THREADMARK store homepage with hero and product filters", title: "THREADMARK", year: "2026",
-      summary: "Clothing store front-end demo.",
-      tech: ["JavaScript", "HTML", "CSS", "Node test runner"],
+      id: "threadmark", shot: "img/threadmark.webp", shotAlt: "Threadmark homepage with a rust-orange bomber jacket", title: "THREADMARK", year: "2026",
+      summary: "Fashion store front-end demo.",
+      tech: ["React", "TypeScript", "Vite", "Vitest"],
       role: "Designed and built as a front-end project.",
-      features: ["Product catalog with category filters and search", "Shopping bag with quantities and totals, remembered in the browser", "Cart logic covered by unit tests"],
-      note: "Front-end demo only: no checkout or backend.",
+      features: ["Catalogue with search, filters and shareable addresses", "Product pages with sizes and enlarged pictures", "Saved pieces and shopping bag", "Clearly marked demo checkout", "24 automated tests"],
+      note: "Front-end demo only: no payments, orders or backend.",
       code: "https://github.com/benalayarania/shop", live: "https://benalayarania.github.io/shop/"
     }
   ];
