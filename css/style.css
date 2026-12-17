@@ -9,8 +9,8 @@
   --muted: #9db4d8;
   --line: rgba(165, 231, 255, .16);
   --glass: rgba(14, 30, 70, .55);
-  --font-head: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, "Segoe UI", sans-serif;
+  --font-head: "Sora", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
