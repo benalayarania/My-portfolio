@@ -19,6 +19,15 @@
 
   var PROJECTS = [
     {
+      id: "cambridge", shot: "img/cambridge.png", shotAlt: "Cambridge Middle East homepage hero with navigation and service cards", title: "Cambridge Middle East website", year: "2026",
+      summary: "Bilingual (English / Arabic RTL) site for an education consultancy in Doha.",
+      tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "React Router"],
+      role: "Front-end implementation of the website from a Figma design.",
+      features: ["33 routes in English and in Arabic (right-to-left, mirrored layout)", "Per-page titles and descriptions, language switcher that keeps the current page", "Validated consultation form with accessible error messages", "Hand-written motion (carousel, reveal effects) that respects reduced-motion settings", "Automated build and deployment to GitHub Pages"],
+      note: "Portfolio copy of a client site, marked noindex. Some page text is draft content and the contact form has no endpoint, so it does not send messages on this demo.",
+      code: "https://github.com/benalayarania/cambridge-middle-east", live: "https://benalayarania.github.io/cambridge-middle-east/"
+    },
+    {
       id: "fatigue", title: "Driver Fatigue Detection", year: "2025",
       summary: "Real-time drowsiness detection from a webcam.",
       tech: ["Python", "OpenCV", "MediaPipe", "NumPy", "SciPy"],
@@ -28,7 +37,7 @@
       code: "https://github.com/benalayarania/Driver-Fatigue-Detection-System"
     },
     {
-      id: "medicare", title: "Medi-Care (demo)", year: "2026",
+      id: "medicare", shot: "img/medicare.png", shotAlt: "Medi-Care dashboard with stat tiles, appointment donut and today list", title: "Medi-Care (demo)", year: "2026",
       summary: "Medical practice manager, front-end demo.",
       tech: ["JavaScript", "HTML", "CSS", "Node test runner"],
       role: "Published demo that illustrates the clinic-management idea behind my graduation project (ISMAIK, graded “Excellent”). It is a separate, simplified front-end; the graduation project's code is not public.",
@@ -37,7 +46,7 @@
       code: "https://github.com/benalayarania/Medi-care", live: "https://benalayarania.github.io/Medi-care/"
     },
     {
-      id: "coffee", title: "Coffee Website", year: "2026",
+      id: "coffee", shot: "img/coffee.png", shotAlt: "Coffee House homepage hero", title: "Coffee Website", year: "2026",
       summary: "Responsive, accessible café website.",
       tech: ["HTML", "CSS", "JavaScript"],
       role: "Designed and built as a front-end project.",
@@ -45,28 +54,28 @@
       code: "https://github.com/benalayarania/coffee-website", live: "https://benalayarania.github.io/coffee-website/"
     },
     {
-      id: "money", title: "Money-Track", year: "2026",
+      id: "money", shot: "img/money.png", shotAlt: "Money-Track three-screen app: home, category selection and analytics", title: "Money-Track", year: "2026",
       summary: "Income and expense tracker.",
-      tech: ["JavaScript", "localStorage"],
+      tech: ["JavaScript", "localStorage", "Node test runner"],
       role: "Designed and built as a front-end project.",
-      features: ["Income and expense transactions by category", "Totals and a category donut chart", "Light and dark themes", "Data saved in the browser (no account, no server)"],
+      features: ["Income and expense transactions with category tiles", "Six-month income vs expense chart and spending by category", "Light and dark themes", "Data saved in the browser (no account, no server)", "Unit tests for the calculations"],
       code: "https://github.com/benalayarania/Money-Track", live: "https://benalayarania.github.io/Money-Track/"
     },
     {
-      id: "taskfolio", title: "TASKFOLIO", year: "2026",
+      id: "taskfolio", shot: "img/taskfolio.png", shotAlt: "TASKFOLIO glass to-do card over a mountain scene", title: "TASKFOLIO", year: "2026",
       summary: "Study and work planner.",
-      tech: ["JavaScript", "Three.js"],
+      tech: ["JavaScript", "HTML5 drag and drop", "localStorage", "Node test runner"],
       role: "Designed and built as a front-end project.",
-      features: ["Add, edit, complete and delete tasks", "Priorities, due dates, filtering and sorting", "Several visual themes", "Interactive 3D hero background"],
-      note: "Tasks are kept in memory and reset on reload.",
+      features: ["Add, edit, complete and delete tasks", "Priorities, due dates, filtering, search and sorting", "Drag the handle to reorder", "Light and dark scenery", "Tasks saved in the browser"],
+      note: "Drag reordering does not work on touch screens yet.",
       code: "https://github.com/benalayarania/To-do-list", live: "https://benalayarania.github.io/To-do-list/"
     },
     {
-      id: "threadmark", title: "THREADMARK", year: "2026",
+      id: "threadmark", shot: "img/threadmark.png", shotAlt: "THREADMARK store homepage with hero and product filters", title: "THREADMARK", year: "2026",
       summary: "Clothing store front-end demo.",
-      tech: ["JavaScript", "Three.js"],
+      tech: ["JavaScript", "HTML", "CSS", "Node test runner"],
       role: "Designed and built as a front-end project.",
-      features: ["Product catalog with category filters", "Shopping bag with quantities and totals", "Interactive 3D hero scene"],
+      features: ["Product catalog with category filters and search", "Shopping bag with quantities and totals, remembered in the browser", "Cart logic covered by unit tests"],
       note: "Front-end demo only: no checkout or backend.",
       code: "https://github.com/benalayarania/shop", live: "https://benalayarania.github.io/shop/"
     }
@@ -108,6 +117,39 @@
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
+
+
+  /* ---------------- Eased smooth scrolling for in-page links ---------------- */
+  var scrollAnim = 0;
+  function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function smoothTo(y) {
+    var root = document.documentElement, start = window.scrollY, dist = y - start;
+    if (reduce || Math.abs(dist) < 2) { window.scrollTo(0, y); return; }
+    var dur = Math.min(1100, 450 + Math.abs(dist) * 0.25), t0 = null;
+    cancelAnimationFrame(scrollAnim);
+    root.style.scrollBehavior = "auto";
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur);
+      window.scrollTo(0, start + dist * easeInOut(k));
+      if (k < 1) scrollAnim = requestAnimationFrame(step); else root.style.scrollBehavior = "";
+    }
+    scrollAnim = requestAnimationFrame(step);
+  }
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { cancelAnimationFrame(scrollAnim); document.documentElement.style.scrollBehavior = ""; }, { passive: true });
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute("href").slice(1), target = id ? document.getElementById(id) : document.body;
+    if (!target) return;
+    e.preventDefault();
+    var offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    smoothTo(id ? target.getBoundingClientRect().top + window.scrollY - offset : 0);
+    if (history.pushState) history.pushState(null, "", id ? "#" + id : location.pathname + location.search);
+    if (id) { target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }); }
+  });
 
   /* ---------------- Reveal on scroll ---------------- */
   var reveals = $$(".reveal");
@@ -176,13 +218,14 @@
   var grid = $("#projectGrid"), dlg = $("#caseDialog"), body = $("#caseBody"), lastFocus = null;
   grid.innerHTML = PROJECTS.map(function (p, i) {
     return '<button type="button" class="p-card reveal" data-id="' + p.id + '" aria-haspopup="dialog">' +
+      (p.shot ? '<span class="p-shot"><img src="' + esc(p.shot) + '" alt="' + esc(p.shotAlt) + '" loading="lazy" width="1280" height="800"></span>' : '<span class="p-shot p-noshot" aria-hidden="true"><b>Python</b><small>Desktop app · no web preview</small></span>') +
       '<span class="p-num" aria-hidden="true">0' + (i + 1) + "</span>" +
       '<span class="p-body"><h3>' + esc(p.title) + "</h3><p>" + esc(p.summary) + "</p></span>" +
       '<ul class="p-tags">' + p.tech.slice(0, 4).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
       '<span class="p-more">View case study →</span></button>';
   }).join("");
   if (reduce || !("IntersectionObserver" in window)) $$(".p-card").forEach(function (c) { c.classList.add("in"); });
-  else $$(".p-card").forEach(function (c) { io.observe(c); });
+  else $$(".p-card").forEach(function (c, i) { c.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(c); });
 
   grid.addEventListener("pointermove", function (e) {
     var c = e.target.closest(".p-card"); if (!c) return;
@@ -192,7 +235,7 @@
   function openCase(id, trigger) {
     var p = PROJECTS.filter(function (x) { return x.id === id; })[0]; if (!p) return;
     lastFocus = trigger;
-    body.innerHTML = '<p class="eyebrow">' + esc(p.year) + " · Case study</p>" +
+    body.innerHTML = (p.shot ? '<img class="case-shot" src="' + esc(p.shot) + '" alt="' + esc(p.shotAlt) + '" width="1280" height="800">' : "") + '<p class="eyebrow">' + esc(p.year) + " · Case study</p>" +
       '<h2 id="caseTitle">' + esc(p.title) + "</h2><p>" + esc(p.summary) + "</p>" +
       "<h3>Technologies</h3><ul class=\"p-tags\">" + p.tech.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
       "<h3>My contribution</h3><p>" + esc(p.role) + "</p>" +
