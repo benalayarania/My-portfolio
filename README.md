@@ -48,3 +48,10 @@ Open http://localhost:8080 (an internet connection is needed for Three.js and fo
 ## Author
 
 Rania Ben Alaya — [@benalayarania](https://github.com/benalayarania)
+
+## Motion layer
+
+- [GSAP](https://gsap.com/) + ScrollTrigger and [Lenis](https://lenis.darkroomengineering.com/) are loaded from jsDelivr at pinned versions with Subresource Integrity hashes. Lenis is driven by the GSAP ticker so scrolling and scroll-linked animation stay in sync.
+- Hero: word-by-word blur-in headline and slowly swaying light rays in the site's cyan/electric palette, in the spirit of the [React Bits](https://github.com/DavidHDev/react-bits) "Blur Text", "Light Rays" and "Star Border" components. React Bits is a React library and this site is plain HTML, so these effects are small vanilla re-creations (`js/motion.js`, `css/style.css`), not the React components themselves.
+- Sections fade up as they enter the viewport; the About photo has a light parallax. Any element with `data-count="12" data-suffix="+"` counts up when visible (none is used yet).
+- Everything is skipped when `prefers-reduced-motion` is set or if the libraries fail to load.

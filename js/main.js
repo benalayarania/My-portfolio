@@ -146,7 +146,8 @@
     if (!target) return;
     e.preventDefault();
     var offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    smoothTo(id ? target.getBoundingClientRect().top + window.scrollY - offset : 0);
+    var dest = id ? target.getBoundingClientRect().top + window.scrollY - offset : 0;
+    if (window.__lenis) window.__lenis.scrollTo(dest, { duration: 1.2 }); else smoothTo(dest);
     if (history.pushState) history.pushState(null, "", id ? "#" + id : location.pathname + location.search);
     if (id) { target.setAttribute("tabindex", "-1"); target.focus({ preventScroll: true }); }
   });
