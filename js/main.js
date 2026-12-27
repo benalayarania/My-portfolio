@@ -46,6 +46,24 @@
       code: "https://github.com/benalayarania/Driver-Fatigue-Detection-System"
     },
     {
+      id: "mask", shot: "img/mask.webp", shotAlt: "Face mask detection dashboard with detected faces outlined in a crowd", title: "Face Mask Detection", year: "2026",
+      summary: "YOLOv8 model that checks whether faces wear a mask, live in the browser.",
+      tech: ["Python", "YOLOv8", "PyTorch", "OpenCV", "ONNX Runtime Web", "D3.js"],
+      role: "Trained the model, then built a desktop app and a web dashboard around it.",
+      features: ["Three classes: with mask, without mask, mask worn incorrectly", "136 of 150 faces labelled correctly on 42 unseen test photos", "Try it on a sample, your own photo or a webcam; nothing is uploaded", "Interactive confidence threshold with precision, recall and error table", "OpenCV desktop app with live counts, screenshots and recording"],
+      note: "Demonstration, not a safety or medical device. The test set has only 4 incorrectly worn masks, so results for that class are a rough indication.",
+      code: "https://github.com/benalayarania/Face-mask-detection", live: "https://benalayarania.github.io/Face-mask-detection/"
+    },
+    {
+      id: "fraud", shot: "img/fraud.webp", shotAlt: "Credit card fraud detection dashboard with fraud rate charts and model metrics", title: "Credit Card Fraud Detection", year: "2026",
+      summary: "Machine-learning model and dashboard on 284,807 real card transactions.",
+      tech: ["Python", "Logistic regression", "D3.js", "JavaScript"],
+      role: "Analysed the data, trained the model and built the dashboard.",
+      features: ["Class-weighted logistic regression for very rare fraud (0.17% of transactions)", "Tested on later, unseen transactions: ROC-AUC 0.98", "Alert-threshold control that updates the error table and precision–recall point", "Charts of when fraud happens and what it looks like"],
+      note: "At a 0.5 threshold it catches 88 of 108 frauds in the test period with 92 false alarms.",
+      code: "https://github.com/benalayarania/credit-card-fraud-detection", live: "https://benalayarania.github.io/credit-card-fraud-detection/"
+    },
+    {
       id: "medicare", shot: "img/medicare.webp", shotAlt: "Medi-Care dashboard with today's appointments and a revenue chart", title: "Medi-Care (demo)", year: "2026",
       summary: "Clinic manager, front-end demo in French.",
       tech: ["React", "TypeScript", "Vite", "Vitest"],
@@ -230,7 +248,7 @@
   grid.innerHTML = PROJECTS.map(function (p, i) {
     return '<button type="button" class="p-card reveal" data-id="' + p.id + '" aria-haspopup="dialog">' +
       (p.shot ? '<span class="p-shot"><img src="' + esc(p.shot) + '" alt="' + esc(p.shotAlt) + '" loading="lazy" width="1280" height="800"></span>' : '<span class="p-shot p-noshot" aria-hidden="true"><b>Python</b><small>Desktop app · no web preview</small></span>') +
-      '<span class="p-num" aria-hidden="true">0' + (i + 1) + "</span>" +
+      '<span class="p-num" aria-hidden="true">' + String(i + 1).padStart(2, "0") + "</span>" +
       '<span class="p-body"><h3>' + esc(p.title) + "</h3><p>" + esc(p.summary) + "</p></span>" +
       '<ul class="p-tags">' + p.tech.slice(0, 4).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
       '<span class="p-more">View case study →</span></button>';
