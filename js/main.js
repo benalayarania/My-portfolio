@@ -41,9 +41,9 @@
       summary: "Desktop app that detects signs of drowsiness from a webcam.",
       tech: ["Python", "MediaPipe", "OpenCV", "Qt (PySide6)", "pytest"],
       role: "Designed and built as a computer-vision project.",
-      features: ["Eye closure, blink rate and PERCLOS from the Eye Aspect Ratio (EAR)", "Yawn detection (MAR) and head position in degrees", "Four alert levels with reasons, advice and sound", "Personal calibration and adjustable thresholds", "Webcam, video file or built-in simulation", "64 automated tests"],
+      features: ["Eye closure, blink rate and PERCLOS from the Eye Aspect Ratio (EAR)", "Yawn detection (MAR) and head position in degrees", "Four alert levels with reasons, advice and sound", "Personal calibration and adjustable thresholds", "Webcam, video file or built-in simulation", "68 automated tests", "Browser demo with the same detection rules"],
       note: "Educational project, not a certified safety system. Accuracy has not been measured on a labelled dataset.",
-      code: "https://github.com/benalayarania/Driver-Fatigue-Detection-System"
+      code: "https://github.com/benalayarania/Driver-Fatigue-Detection-System", live: "https://benalayarania.github.io/Driver-Fatigue-Detection-System/"
     },
     {
       id: "mask", shot: "img/mask.webp", shotAlt: "Face mask detection dashboard with detected faces outlined in a crowd", title: "Face Mask Detection", year: "2026",
@@ -62,6 +62,15 @@
       features: ["Class-weighted logistic regression for very rare fraud (0.17% of transactions)", "Tested on later, unseen transactions: ROC-AUC 0.98", "Alert-threshold control that updates the error table and precision–recall point", "Charts of when fraud happens and what it looks like"],
       note: "At a 0.5 threshold it catches 88 of 108 frauds in the test period with 92 false alarms.",
       code: "https://github.com/benalayarania/credit-card-fraud-detection", live: "https://benalayarania.github.io/credit-card-fraud-detection/"
+    },
+    {
+      id: "expense", shot: "img/expense.webp", shotAlt: "Telegram Expense Agent demo with a chat, weekly totals by category and tool calls", title: "Telegram Expense Agent", year: "2026",
+      summary: "Telegram bot that records spending from plain messages and totals it by week.",
+      tech: ["n8n", "OpenAI API", "Telegram Bot API", "JavaScript"],
+      role: "Designed and built the n8n workflow, its tools and the browser demo.",
+      features: ["Understands messages such as “coffee 4.5 and taxi 12”", "Amounts, dates and totals checked by tested code, not by the AI model", "Weekly report by category, sent every Monday", "Separate totals per currency; each chat sees only its own expenses"],
+      note: "The browser demo has no AI model: simple rules read short messages instead. The real bot needs n8n, a Telegram token and an OpenAI key.",
+      code: "https://github.com/benalayarania/telegram-expense-agent", live: "https://benalayarania.github.io/telegram-expense-agent/"
     },
     {
       id: "medicare", shot: "img/medicare.webp", shotAlt: "Medi-Care dashboard with today's appointments and a revenue chart", title: "Medi-Care (demo)", year: "2026",
