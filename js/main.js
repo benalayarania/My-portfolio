@@ -108,6 +108,15 @@
       code: "https://github.com/benalayarania/To-do-list", live: "https://benalayarania.github.io/To-do-list/"
     },
     {
+      id: "basalte", shot: "img/basalte.webp", shotAlt: "Unofficial Basalte redesign concept with a 3D field of basalt columns", title: "Basalte redesign (unofficial concept)", year: "2026",
+      summary: "Personal redesign exercise for a smart-home brand’s website, in French.",
+      tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Three.js"],
+      role: "Designed and built as a personal exercise, not for the company.",
+      features: ["3D hero of basalt columns that reacts to the pointer", "3D product viewer with a finish selector", "Animated page transitions that respect reduced-motion settings", "Product and project filters, keyboard-friendly gallery", "More than 90 static pages"],
+      note: "Unofficial: not affiliated with or approved by Basalte. Visuals are original illustrations, and the contact form sends nothing. The source code is not public.",
+      live: "https://benalayarania.github.io/basalte-redesign-concept/"
+    },
+    {
       id: "threadmark", shot: "img/threadmark.webp", shotAlt: "Threadmark homepage with a rust-orange bomber jacket", title: "THREADMARK", year: "2026",
       summary: "Fashion store front-end demo.",
       tech: ["React", "TypeScript", "Vite", "Vitest"],
@@ -281,7 +290,7 @@
       (p.note ? "<h3>Notes</h3><p>" + esc(p.note) + "</p>" : "") +
       '<div class="case-links">' +
       (p.live ? '<a class="btn btn-primary" href="' + esc(p.live) + '" target="_blank" rel="noopener">Live demo</a>' : "") +
-      '<a class="btn btn-ghost" href="' + esc(p.code) + '" target="_blank" rel="noopener">GitHub repository</a></div>';
+      (p.code ? '<a class="btn btn-ghost" href="' + esc(p.code) + '" target="_blank" rel="noopener">GitHub repository</a>' : "") + '</div>';
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
     document.documentElement.style.overflow = "hidden";
     $("#caseClose").focus();
